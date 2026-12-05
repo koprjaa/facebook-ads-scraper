@@ -29,7 +29,24 @@ fb-ads-scraper
 fb-ads-scraper --output out/ads.json --limit 1000 --page-size 100
 ```
 
-The default output file is `processed-ads.json`. Run `fb-ads-scraper --help` for all options.
+The default output file is `processed-ads.json`, with one record per ad:
+
+```json
+[
+    {
+        "ad_id": "23851234567890123",
+        "ad_name": "Winter sale carousel",
+        "adset_id": "23851234567890456",
+        "adset_name": "CZ 25-44 lookalike",
+        "campaign_id": "23851234567890789",
+        "campaign_name": "Winter sale 2026",
+        "creative_id": "23851234567890999",
+        "creative_name": "Carousel v2"
+    }
+]
+```
+
+Run `fb-ads-scraper --help` for all options.
 
 ## License
 
