@@ -1,0 +1,198 @@
+[
+  {
+    "case": "help",
+    "args": [
+      "--help"
+    ],
+    "env": {},
+    "python": {
+      "exit": 0,
+      "stdout": "usage: fb-ads-scraper [-h] [--output OUTPUT] [--limit LIMIT]\n                      [--page-size PAGE_SIZE]\n                      [--log-level {DEBUG,INFO,WARNING,ERROR}]\n\nFetch Facebook Ad Account ads via the Graph Marketing API and write them to\nJSON.\n\noptions:\n  -h, --help            show this help message and exit\n  --output OUTPUT       Output JSON file (overrides FACEBOOK_ADS_OUTPUT_FILE)\n  --limit LIMIT         Global cap on the number of ads to fetch (default:\n                        unlimited; pagination handled automatically)\n  --page-size PAGE_SIZE\n                        Per-request page size (overrides FACEBOOK_ADS_LIMIT)\n  --log-level {DEBUG,INFO,WARNING,ERROR}\n                        Logging verbosity (overrides FACEBOOK_ADS_LOG_LEVEL)\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "Fetch Facebook Ad Account ads via the Graph Marketing API and write them to JSON.\n\nUsage: fb-ads-scraper [OPTIONS]\n\nOptions:\n      --output <OUTPUT>        Output JSON file (overrides FACEBOOK_ADS_OUTPUT_FILE)\n      --limit <LIMIT>          Global cap on the number of ads to fetch (default: unlimited; pagination handled automatically)\n      --page-size <PAGE_SIZE>  Per-request page size (overrides FACEBOOK_ADS_LIMIT)\n      --log-level <LOG_LEVEL>  Logging verbosity (overrides FACEBOOK_ADS_LOG_LEVEL) [possible values: DEBUG, INFO, WARNING, ERROR]\n  -h, --help                   Print help\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "unknown",
+    "args": [
+      "--unknown"
+    ],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: fb-ads-scraper [-h] [--output OUTPUT] [--limit LIMIT]\n                      [--page-size PAGE_SIZE]\n                      [--log-level {DEBUG,INFO,WARNING,ERROR}]\nfb-ads-scraper: error: unrecognized arguments: --unknown\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: unexpected argument '--unknown' found\n\nUsage: fb-ads-scraper [OPTIONS]\n\nFor more information, try '--help'.\n"
+    }
+  },
+  {
+    "case": "invalid integer",
+    "args": [
+      "--limit",
+      "bad"
+    ],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: fb-ads-scraper [-h] [--output OUTPUT] [--limit LIMIT]\n                      [--page-size PAGE_SIZE]\n                      [--log-level {DEBUG,INFO,WARNING,ERROR}]\nfb-ads-scraper: error: argument --limit: invalid int value: 'bad'\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: invalid value 'bad' for '--limit <LIMIT>': invalid integer: bad\n\nFor more information, try '--help'.\n"
+    }
+  },
+  {
+    "case": "missing config",
+    "args": [],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ACCESS_TOKEN environment variable is required\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ACCESS_TOKEN environment variable is required\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "malformed env override",
+    "args": [
+      "--page-size",
+      "3"
+    ],
+    "env": {
+      "FACEBOOK_ADS_LIMIT": "broken"
+    },
+    "python": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/work/_python_original/src/facebook_ads_scraper/config.py\", line 29, in _int_env\n    return int(raw)\n           ^^^^^^^^\nValueError: invalid literal for int() with base 10: 'broken'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/work/_python_original/src/facebook_ads_scraper/__main__.py\", line 21, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/work/_python_original/src/facebook_ads_scraper/cli.py\", line 77, in main\n    settings = Settings.from_env()\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/work/_python_original/src/facebook_ads_scraper/config.py\", line 69, in from_env\n    limit=_int_env(\"FACEBOOK_ADS_LIMIT\", 100),\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/_python_original/src/facebook_ads_scraper/config.py\", line 31, in _int_env\n    raise ValueError(f\"{name} must be an integer, got {raw!r}\") from e\nValueError: FACEBOOK_ADS_LIMIT must be an integer, got 'broken'\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be an integer, got 'broken'\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "invalid log",
+    "args": [],
+    "env": {
+      "FACEBOOK_ADS_LOG_LEVEL": "LOUD"
+    },
+    "python": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/work/_python_original/src/facebook_ads_scraper/__main__.py\", line 21, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/work/_python_original/src/facebook_ads_scraper/cli.py\", line 85, in main\n    logger = _setup_logging(settings.log_level)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/_python_original/src/facebook_ads_scraper/cli.py\", line 32, in _setup_logging\n    logger.setLevel(getattr(logging, level.upper()))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'logging' has no attribute 'LOUD'\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ACCESS_TOKEN environment variable is required\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "critical validation",
+    "args": [],
+    "env": {
+      "FACEBOOK_ADS_LOG_LEVEL": "CRITICAL"
+    },
+    "python": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "repeated option",
+    "args": [
+      "--page-size",
+      "3",
+      "--page-size",
+      "0"
+    ],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "abbreviation",
+    "args": [
+      "--page-s",
+      "0"
+    ],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "unicode cli",
+    "args": [
+      "--page-size",
+      "-١"
+    ],
+    "env": {},
+    "python": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "<TIME> [ERROR] facebook_ads_scraper: FACEBOOK_ADS_LIMIT must be a positive integer\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "network",
+    "args": [],
+    "env": {
+      "FACEBOOK_ADS_TIMEOUT": "1",
+      "FACEBOOK_ACCESS_TOKEN": "local-placeholder",
+      "FACEBOOK_AD_ACCOUNT_ID": "act_1"
+    },
+    "python": {
+      "exit": 1,
+      "stdout": "<TIME> [INFO] facebook_ads_scraper: GET https://graph.facebook.com/v20.0/act_1/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100 (fetched so far: 0)\n<TIME> [ERROR] facebook_ads_scraper: Request failed: HTTPSConnectionPool(host='graph.facebook.com', port=443): Max retries exceeded with url: /v20.0/act_1/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Local proxy refuses tunnel')))\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "<TIME> [INFO] facebook_ads_scraper: GET https://graph.facebook.com/v20.0/act_1/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100 (fetched so far: 0)\n<TIME> [ERROR] facebook_ads_scraper: Request failed: error sending request for url (https://graph.facebook.com/v20.0/act_1/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100)\n",
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,931 @@
+[
+  {
+    "case": "int ' +1_000 '",
+    "input": {
+      "name": "int ' +1_000 '",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": " +1_000 "
+      }
+    },
+    "python": {
+      "limit": 1000,
+      "output": "processed-ads.json"
+    },
+    "rust": {
+      "limit": 1000,
+      "output": "processed-ads.json"
+    }
+  },
+  {
+    "case": "int '١٢'",
+    "input": {
+      "name": "int '١٢'",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "١٢"
+      }
+    },
+    "python": {
+      "limit": 12,
+      "output": "processed-ads.json"
+    },
+    "rust": {
+      "limit": 12,
+      "output": "processed-ads.json"
+    }
+  },
+  {
+    "case": "int '１２'",
+    "input": {
+      "name": "int '１２'",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "１２"
+      }
+    },
+    "python": {
+      "limit": 12,
+      "output": "processed-ads.json"
+    },
+    "rust": {
+      "limit": 12,
+      "output": "processed-ads.json"
+    }
+  },
+  {
+    "case": "int '9223372036854775808'",
+    "input": {
+      "name": "int '9223372036854775808'",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "9223372036854775808"
+      }
+    },
+    "python": {
+      "limit": 9223372036854775808,
+      "output": "processed-ads.json"
+    },
+    "rust": {
+      "error": "FACEBOOK_ADS_LIMIT must be an integer, got '9223372036854775808'"
+    }
+  },
+  {
+    "case": "int '++1'",
+    "input": {
+      "name": "int '++1'",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "++1"
+      }
+    },
+    "python": {
+      "error": "ValueError: FACEBOOK_ADS_LIMIT must be an integer, got '++1'"
+    },
+    "rust": {
+      "error": "FACEBOOK_ADS_LIMIT must be an integer, got '++1'"
+    }
+  },
+  {
+    "case": "int \"a'b\"",
+    "input": {
+      "name": "int \"a'b\"",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "a'b"
+      }
+    },
+    "python": {
+      "error": "ValueError: FACEBOOK_ADS_LIMIT must be an integer, got \"a'b\""
+    },
+    "rust": {
+      "error": "FACEBOOK_ADS_LIMIT must be an integer, got \"a'b\""
+    }
+  },
+  {
+    "case": "int '\\x1c1'",
+    "input": {
+      "name": "int '\\x1c1'",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_LIMIT": "\u001c1"
+      }
+    },
+    "python": {
+      "error": "ValueError: FACEBOOK_ADS_LIMIT must be an integer, got '\\x1c1'"
+    },
+    "rust": {
+      "error": "FACEBOOK_ADS_LIMIT must be an integer, got '\\x1c1'"
+    }
+  },
+  {
+    "case": "model {'id': 1e+16}",
+    "input": {
+      "name": "model {'id': 1e+16}",
+      "kind": "model",
+      "ad": {
+        "id": 1e+16
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "1e+16",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "1e+16",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'id': 1e-05}",
+    "input": {
+      "name": "model {'id': 1e-05}",
+      "kind": "model",
+      "ad": {
+        "id": 1e-05
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "1e-05",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "1e-05",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'name': [\"it's\", '\\x00', '\\x1b']}",
+    "input": {
+      "name": "model {'name': [\"it's\", '\\x00', '\\x1b']}",
+      "kind": "model",
+      "ad": {
+        "name": [
+          "it's",
+          "\u0000",
+          "\u001b"
+        ]
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "",
+        "ad_name": "[\"it's\", '\\x00', '\\x1b']",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "",
+        "ad_name": "[\"it's\", '\\x00', '\\x1b']",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'id': 1e-07}",
+    "input": {
+      "name": "model {'id': 1e-07}",
+      "kind": "model",
+      "ad": {
+        "id": 1e-07
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "1e-07",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "1e-07",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'id': 1e+20}",
+    "input": {
+      "name": "model {'id': 1e+20}",
+      "kind": "model",
+      "ad": {
+        "id": 1e+20
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "1e+20",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "1e+20",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'adset': None}",
+    "input": {
+      "name": "model {'adset': None}",
+      "kind": "model",
+      "ad": {
+        "adset": null
+      }
+    },
+    "python": {
+      "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+    },
+    "rust": {
+      "model": {
+        "ad_id": "",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'id': None, 'name': False}",
+    "input": {
+      "name": "model {'id': None, 'name': False}",
+      "kind": "model",
+      "ad": {
+        "id": null,
+        "name": false
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "None",
+        "ad_name": "False",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "None",
+        "ad_name": "False",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "model {'id': {'x': True, 'y': None}}",
+    "input": {
+      "name": "model {'id': {'x': True, 'y': None}}",
+      "kind": "model",
+      "ad": {
+        "id": {
+          "x": true,
+          "y": null
+        }
+      }
+    },
+    "python": {
+      "model": {
+        "ad_id": "{'x': True, 'y': None}",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    },
+    "rust": {
+      "model": {
+        "ad_id": "{'x': True, 'y': None}",
+        "ad_name": "",
+        "adset_id": "",
+        "adset_name": "",
+        "campaign_id": "",
+        "campaign_name": "",
+        "creative_id": "",
+        "creative_name": ""
+      }
+    }
+  },
+  {
+    "case": "empty",
+    "input": {
+      "name": "empty",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": ""
+    },
+    "python": {
+      "error": "FacebookAdsError: Invalid JSON response: Expecting value: line 1 column 1 (char 0)"
+    },
+    "rust": {
+      "error": "Invalid JSON response: EOF while parsing a value at line 1 column 0"
+    }
+  },
+  {
+    "case": "empty ads",
+    "input": {
+      "name": "empty ads",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b5d7d"
+    },
+    "python": {
+      "ads": []
+    },
+    "rust": {
+      "ads": []
+    }
+  },
+  {
+    "case": "BOM",
+    "input": {
+      "name": "BOM",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "efbbbf7b2264617461223a5b5d7d"
+    },
+    "python": {
+      "ads": []
+    },
+    "rust": {
+      "ads": []
+    }
+  },
+  {
+    "case": "BOM JSON header",
+    "input": {
+      "name": "BOM JSON header",
+      "kind": "http",
+      "content_type": "application/json",
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "efbbbf7b2264617461223a5b5d7d"
+    },
+    "python": {
+      "error": "FacebookAdsError: Invalid JSON response: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected value at line 1 column 1"
+    }
+  },
+  {
+    "case": "UTF16",
+    "input": {
+      "name": "UTF16",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "fffe7b002200640061007400610022003a005b007b0022006900640022003a0022007e0122007d005d007d00"
+    },
+    "python": {
+      "ads": [
+        {
+          "id": "ž"
+        }
+      ]
+    },
+    "rust": {
+      "ads": [
+        {
+          "id": "ž"
+        }
+      ]
+    }
+  },
+  {
+    "case": "CRLF",
+    "input": {
+      "name": "CRLF",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b0d0a2264617461223a5b7b7d5d7d"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": [
+        {}
+      ]
+    }
+  },
+  {
+    "case": "cap bad next",
+    "input": {
+      "name": "cap bad next",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": 1,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b226964223a2231227d5d2c22706167696e67223a7b226e657874223a2262726f6b656e227d7d"
+    },
+    "python": {
+      "ads": [
+        {
+          "id": "1"
+        }
+      ]
+    },
+    "rust": {
+      "ads": [
+        {
+          "id": "1"
+        }
+      ]
+    }
+  },
+  {
+    "case": "scalar",
+    "input": {
+      "name": "scalar",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "5b5d"
+    },
+    "python": {
+      "error": "AttributeError: 'list' object has no attribute 'get'"
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected an object with a data array"
+    }
+  },
+  {
+    "case": "null page",
+    "input": {
+      "name": "null page",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a6e756c6c7d"
+    },
+    "python": {
+      "error": "TypeError: 'NoneType' object is not iterable"
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected an object with a data array"
+    }
+  },
+  {
+    "case": "false error",
+    "input": {
+      "name": "false error",
+      "kind": "http",
+      "content_type": null,
+      "status": 400,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b226572726f72223a7b226d657373616765223a66616c73657d7d"
+    },
+    "python": {
+      "error": "FacebookAdsError: Graph API returned HTTP 400 for http://127.0.0.1:46565/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100: {'error': {'message': False}}"
+    },
+    "rust": {
+      "error": "Graph API returned HTTP 400 for http://127.0.0.1:46565/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100: {'error': {'message': False}}"
+    }
+  },
+  {
+    "case": "token error",
+    "input": {
+      "name": "token error",
+      "kind": "http",
+      "content_type": null,
+      "status": 400,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b226572726f72223a7b226d657373616765223a2261756469742d746f6b656e227d7d"
+    },
+    "python": {
+      "error": "FacebookAdsError: Graph API returned HTTP 400 for http://127.0.0.1:46565/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100: audit-token"
+    },
+    "rust": {
+      "error": "Graph API returned HTTP 400 for http://127.0.0.1:46565/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100: REDACTED"
+    }
+  },
+  {
+    "case": "unicode",
+    "input": {
+      "name": "unicode",
+      "kind": "http",
+      "content_type": "application/json",
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b226e616d65223a22c5bef09fa680227d5d7d"
+    },
+    "python": {
+      "ads": [
+        {
+          "name": "ž🦀"
+        }
+      ]
+    },
+    "rust": {
+      "ads": [
+        {
+          "name": "ž🦀"
+        }
+      ]
+    }
+  },
+  {
+    "case": "nonpositive",
+    "input": {
+      "name": "nonpositive",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": 0,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b7d2c7b7d5d7d"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": []
+    }
+  },
+  {
+    "case": "huge integer",
+    "input": {
+      "name": "huge integer",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b226964223a3132333435363738393031323334353637383930313233343536373839307d5d7d"
+    },
+    "python": {
+      "ads": [
+        {
+          "id": 123456789012345678901234567890
+        }
+      ]
+    },
+    "rust": {
+      "ads": [
+        {
+          "id": 123456789012345678901234567890
+        }
+      ]
+    }
+  },
+  {
+    "case": "nan",
+    "input": {
+      "name": "nan",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b226964223a4e614e7d5d7d"
+    },
+    "python": {
+      "ads": [
+        {
+          "id": "NaN"
+        }
+      ]
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected value at line 1 column 16"
+    }
+  },
+  {
+    "case": "empty output path",
+    "input": {
+      "name": "empty output path",
+      "kind": "config",
+      "env": {
+        "FACEBOOK_ADS_OUTPUT_FILE": ""
+      }
+    },
+    "python": {
+      "limit": 100,
+      "output": "."
+    },
+    "rust": {
+      "limit": 100,
+      "output": "."
+    }
+  },
+  {
+    "case": "utf-16-le no BOM",
+    "input": {
+      "name": "utf-16-le no BOM",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "20000d000a007b002200640061007400610022003a005b007b007d005d007d00"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": [
+        {}
+      ]
+    }
+  },
+  {
+    "case": "utf-16-be no BOM",
+    "input": {
+      "name": "utf-16-be no BOM",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "0020000d000a007b002200640061007400610022003a005b007b007d005d007d"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": [
+        {}
+      ]
+    }
+  },
+  {
+    "case": "utf-32-le no BOM",
+    "input": {
+      "name": "utf-32-le no BOM",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "200000000d0000000a0000007b0000002200000064000000610000007400000061000000220000003a0000005b0000007b0000007d0000005d0000007d000000"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": [
+        {}
+      ]
+    }
+  },
+  {
+    "case": "utf-32-be no BOM",
+    "input": {
+      "name": "utf-32-be no BOM",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "000000200000000d0000000a0000007b0000002200000064000000610000007400000061000000220000003a0000005b0000007b0000007d0000005d0000007d"
+    },
+    "python": {
+      "ads": [
+        {}
+      ]
+    },
+    "rust": {
+      "ads": [
+        {}
+      ]
+    }
+  },
+  {
+    "case": "string page",
+    "input": {
+      "name": "string page",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a226162227d"
+    },
+    "python": {
+      "ads": [
+        "a",
+        "b"
+      ]
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected an object with a data array"
+    }
+  },
+  {
+    "case": "object page",
+    "input": {
+      "name": "object page",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a7b2278223a317d7d"
+    },
+    "python": {
+      "ads": [
+        "x"
+      ]
+    },
+    "rust": {
+      "error": "Invalid JSON response: expected an object with a data array"
+    }
+  },
+  {
+    "case": "null paging",
+    "input": {
+      "name": "null paging",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b5d2c22706167696e67223a6e756c6c7d"
+    },
+    "python": {
+      "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+    },
+    "rust": {
+      "ads": []
+    }
+  },
+  {
+    "case": "array error",
+    "input": {
+      "name": "array error",
+      "kind": "http",
+      "content_type": null,
+      "status": 400,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "5b5d"
+    },
+    "python": {
+      "error": "AttributeError: 'list' object has no attribute 'get'"
+    },
+    "rust": {
+      "error": "Graph API returned HTTP 400 for http://127.0.0.1:46565/ads?fields=id%2Cname%2Cadset%7Bid%2Cname%7D%2Ccampaign%7Bid%2Cname%7D%2Ccreative%7Bid%2Cname%7D&limit=100: []"
+    }
+  },
+  {
+    "case": "declared charset",
+    "input": {
+      "name": "declared charset",
+      "kind": "http",
+      "content_type": "application/json; charset=windows-1250",
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a5b7b226964223a229e227d5d7d"
+    },
+    "python": {
+      "ads": [
+        {
+          "id": "ž"
+        }
+      ]
+    },
+    "rust": {
+      "ads": [
+        {
+          "id": "ž"
+        }
+      ]
+    }
+  },
+  {
+    "case": "foreign pagination",
+    "input": {
+      "name": "foreign pagination",
+      "kind": "http",
+      "content_type": null,
+      "status": 200,
+      "limit": null,
+      "endpoint": "http://127.0.0.1:46565/ads",
+      "body_hex": "7b2264617461223a205b5d2c2022706167696e67223a207b226e657874223a2022687474703a2f2f3132372e302e302e313a33333331312f6e657874227d7d"
+    },
+    "python": {
+      "ads": []
+    },
+    "rust": {
+      "error": "Refusing pagination URL on a different origin"
+    }
+  }
+]

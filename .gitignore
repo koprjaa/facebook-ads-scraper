@@ -1,0 +1,10 @@
+/target/
+.env
+.DS_Store
+*.log
+.idea/
+processed-ads.json
+__pycache__/
+*.pyc
+venv/
+.venv/
